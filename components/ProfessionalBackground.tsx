@@ -46,21 +46,29 @@ export default function ProfessionalBackground() {
           {items.map((item, index) => (
             <div key={index}>
               <button
-                className="w-full flex items-center justify-between py-4 text-left border-b border-gray-300 hover:bg-gray-50 transition-colors"
+                className="w-full flex items-center py-4 text-left border-b border-gray-300 hover:bg-gray-50 transition-colors"
                 onClick={() => toggleItem(index)}
                 aria-expanded={openIndex === index}
               >
-                <span className="text-lg font-medium pr-4">{item.title}</span>
-                <div className="flex-shrink-0 w-7 h-7 flex items-center justify-center">
+                {/* ICON ON LEFT */}
+                <div className="flex-shrink-0 w-7 h-7 flex items-center justify-center mr-4">
                   <div className="relative w-4 h-4">
+                    {/* Horizontal minus line */}
                     <span
                       className={`absolute top-1/2 left-0 w-full h-px bg-gray-900 transition-transform ${
-                        openIndex === index ? 'rotate-90' : ''
+                        openIndex === index ? '' : ''
                       }`}
                     ></span>
-                    <span className="absolute top-1/2 left-0 w-full h-px bg-gray-900 rotate-90"></span>
+                    {/* Horizontal plus line */}
+                    <span
+                      className={`absolute top-1/2 left-0 w-full h-px bg-gray-900 transition-transform ${
+                        openIndex === index ? 'rotate-0' : 'rotate-90'
+                      } md:rotate-0`} // Keep horizontal on larger screens too
+                    ></span>
                   </div>
                 </div>
+
+                <span className="text-lg font-medium">{item.title}</span>
               </button>
               {openIndex === index && (
                 <div className="py-4 px-0">
